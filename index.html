@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KTS Risk Management Sdn Bhd - Palm Oil Mill Safety Survey</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for industrial and safety icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for premium feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased">
+
+    <!-- Navigation Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <!-- Brand Identity -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 bg-emerald-600 rounded-xl flex items-center justify-center text-white shadow-md shadow-emerald-200">
+                        <i class="fa-solid fa-helmet-safety text-xl sm:text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold tracking-widest text-emerald-600 block uppercase">Industrial Risk Assessment</span>
+                        <h1 class="text-lg sm:text-xl font-black text-slate-800 tracking-tight leading-none">KTS Risk Management <span class="text-emerald-600 font-medium">Sdn Bhd</span></h1>
+                    </div>
+                </div>
+                <!-- Right Side Badge -->
+                <div class="hidden md:flex items-center space-x-2 bg-emerald-50 text-emerald-700 px-3 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider border border-emerald-100">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Palm Oil Mill Safety Portal</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-8 sm:py-12">
+        <!-- Hero Introduction Section -->
+        <div class="text-center max-w-3xl mx-auto mb-10">
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                Safety Survey & Risk Audit Form
+            </h2>
+            <p class="text-sm sm:text-base font-semibold text-emerald-600 mt-1 uppercase tracking-wider">
+                Specialized Asset & Operational Audit - Palm Oil Milling Operations
+            </p>
+            <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                This comprehensive risk matrix records critical parameters including mill utility assets, fire fighting gear, occupational safety systems, and perimeter security to comply with DOSH, OSH, and corporate risk underwriting frameworks.
+            </p>
+        </div>
+
+        <!-- Multi-Step Progress Tracker -->
+        <div class="mb-10 max-w-4xl mx-auto">
+            <div class="relative">
+                <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                    <div class="w-full border-t-2 border-slate-200" id="progress-bar-line"></div>
+                </div>
+                <div class="relative flex justify-between">
+                    <!-- Step 1 -->
+                    <button onclick="goToStep(1)" id="step-btn-1" class="group flex flex-col items-center">
+                        <span id="step-num-1" class="w-10 h-10 flex items-center justify-center rounded-full bg-emerald-600 text-white font-bold ring-4 ring-white shadow transition-all duration-300">1</span>
+                        <span class="mt-2 text-[10px] sm:text-xs font-semibold text-slate-900">Profile</span>
+                    </button>
+                    <!-- Step 2 -->
+                    <button onclick="goToStep(2)" id="step-btn-2" class="group flex flex-col items-center" disabled>
+                        <span id="step-num-2" class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-200 text-slate-600 font-bold ring-4 ring-white transition-all duration-300">2</span>
+                        <span class="mt-2 text-[10px] sm:text-xs font-semibold text-slate-400">Assets</span>
+                    </button>
+                    <!-- Step 3 -->
+                    <button onclick="goToStep(3)" id="step-btn-3" class="group flex flex-col items-center" disabled>
+                        <span id="step-num-3" class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-200 text-slate-600 font-bold ring-4 ring-white transition-all duration-300">3</span>
+                        <span class="mt-2 text-[10px] sm:text-xs font-semibold text-slate-400">Fire Safety</span>
+                    </button>
+                    <!-- Step 4 -->
+                    <button onclick="goToStep(4)" id="step-btn-4" class="group flex flex-col items-center" disabled>
+                        <span id="step-num-4" class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-200 text-slate-600 font-bold ring-4 ring-white transition-all duration-300">4</span>
+                        <span class="mt-2 text-[10px] sm:text-xs font-semibold text-slate-400">OSH & Security</span>
+                    </button>
+                    <!-- Step 5 -->
+                    <button onclick="goToStep(5)" id="step-btn-5" class="group flex flex-col items-center" disabled>
+                        <span id="step-num-5" class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-200 text-slate-600 font-bold ring-4 ring-white transition-all duration-300">5</span>
+                        <span class="mt-2 text-[10px] sm:text-xs font-semibold text-slate-400">Dispatch</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Form Container -->
+        <form id="millSafetyForm" onsubmit="event.preventDefault();" class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden transition-all duration-300">
+            
+            <!-- STAGE 1: METADATA & GENERAL PROFILE -->
+            <div id="step-content-1" class="p-6 sm:p-10 space-y-8">
+                <div class="border-b border-slate-100 pb-4">
+                    <h3 class="text-xl font-bold text-slate-900 flex items-center">
+                        <i class="fa-solid fa-industry text-emerald-600 mr-2.5"></i> Section 1: Mill General Profile & Operations
+                    </h3>
+                    <p class="text-sm text-slate-500 mt-1">Please provide accurate corporate profiling, contact information, and shift metrics.</p>
+                </div>
+
+                <!-- Part A: Basic Coordinates -->
+                <div class="space-y-4">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Mill Coordinates & Administration</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="propertyName" class="block text-sm font-semibold text-slate-700">Name of Property / Mill <span class="text-red-500">*</span></label>
+                            <input type="text" id="propertyName" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors" placeholder="e.g. KTS Palm Oil Mill No.1">
+                        </div>
+
+                        <div>
+                            <label for="dateEstablishment" class="block text-sm font-semibold text-slate-700">Date of Establishment <span class="text-red-500">*</span></label>
+                            <input type="date" id="dateEstablishment" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors">
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <label for="propertyAddress" class="block text-sm font-semibold text-slate-700">Mill Address <span class="text-red-500">*</span></label>
+                            <textarea id="propertyAddress" required rows="2" class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors" placeholder="Full physical and postal address of the palm oil mill property"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Part B: Key Personnel -->
+                <div class="space-y-4 pt-4 border-t border-slate-100">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Authorized Personnel</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div>
+                            <label for="contactPerson" class="block text-sm font-semibold text-slate-700">Contact Person <span class="text-red-500">*</span></label>
+                            <input type="text" id="contactPerson" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors" placeholder="Primary safety/audit contact">
+                        </div>
+
+                        <div>
+                            <label for="designation" class="block text-sm font-semibold text-slate-700">Designation <span class="text-red-500">*</span></label>
+                            <input type="text" id="designation" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors" placeholder="e.g. Lead Safety Officer / Manager">
+                        </div>
+
+                        <div>
+                            <label for="currentManager" class="block text-sm font-semibold text-slate-700">Current Mill Manager <span class="text-red-500">*</span></label>
+                            <input type="text" id="currentManager" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors" placeholder="e.g. Ir. Ahmad bin Yusuf">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Part C: Operations & Workforce -->
+                <div class="space-y-4 pt-4 border-t border-slate-100">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Workforce & Operational Capacity</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+                        <div class="lg:col-span-2">
+                            <label for="dateSurvey" class="block text-sm font-semibold text-slate-700">Date of Survey <span class="text-red-500">*</span></label>
+                            <input type="date" id="dateSurvey" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors">
+                        </div>
+
+                        <div>
+                            <label for="numStaff" class="block text-sm font-semibold text-slate-700">No. of Staff <span class="text-red-500">*</span></label>
+                            <input type="number" min="0" id="numStaff" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors" placeholder="Executives/office">
+                        </div>
+
+                        <div>
+                            <label for="numWorkers" class="block text-sm font-semibold text-slate-700">No. of Workers <span class="text-red-500">*</span></label>
+                            <input type="number" min="0" id="numWorkers" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors" placeholder="Floor workers">
+                        </div>
+
+                        <div>
+                            <label for="numShift" class="block text-sm font-semibold text-slate-700">No. of Shifts <span class="text-red-500">*</span></label>
+                            <input type="number" min="1" max="5" id="numShift" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors" placeholder="e.g. 2">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                        <div>
+                            <label for="operatingTime" class="block text-sm font-semibold text-slate-700">Daily Operating Hours / Schedule <span class="text-red-500">*</span></label>
+                            <input type="text" id="operatingTime" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors" placeholder="e.g. 08:00 AM - 10:00 PM (Monday-Saturday)">
+                        </div>
+                        <div>
+                            <label for="contactWhatsapp" class="block text-sm font-semibold text-slate-700">Your Contact No. (WhatsApp Enabled) <span class="text-red-500">*</span></label>
+                            <input type="tel" id="contactWhatsapp" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors" placeholder="e.g. +6013xxxxxxx">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-end pt-4 border-t border-slate-100">
+                    <button type="button" onclick="nextStep(1)" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-semibold rounded-xl inline-flex items-center space-x-2 transition-all shadow-md shadow-emerald-100">
+                        <span>Proceed to Utility Assets</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- STAGE 2: MACHINERY, POWER & STORAGE ASSETS -->
+            <div id="step-content-2" class="hidden p-6 sm:p-10 space-y-8">
+                <div class="border-b border-slate-100 pb-4">
+                    <h3 class="text-xl font-bold text-slate-900 flex items-center">
+                        <i class="fa-solid fa-gears text-emerald-600 mr-2.5"></i> Section 2: Mill Machinery, Power & Bulk Storage Assets
+                    </h3>
+                    <p class="text-sm text-slate-500 mt-1">Audit of complex utilities, high-pressure equipment, generators, and crude storing installations.</p>
+                </div>
+
+                <!-- Part A: Boilers (High Risk Pressure Vessels) -->
+                <div class="space-y-4">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Boiler Systems</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="boilerType" class="block text-sm font-semibold text-slate-700">Boiler Type / Manufacturer <span class="text-red-500">*</span></label>
+                            <input type="text" id="boilerType" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors" placeholder="e.g. Biomass Water Tube / Fire Tube Boiler">
+                        </div>
+
+                        <div>
+                            <label for="numBoiler" class="block text-sm font-semibold text-slate-700">Number of Boilers <span class="text-red-500">*</span></label>
+                            <input type="number" min="0" id="numBoiler" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors" placeholder="Total high pressure boilers on site">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Part B: Power Generation and Turbines -->
+                <div class="space-y-4 pt-4 border-t border-slate-100">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Power Generation & Steam Turbines</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div>
+                            <label for="numGenerator" class="block text-sm font-semibold text-slate-700">No. of Power Generators <span class="text-red-500">*</span></label>
+                            <input type="number" min="0" id="numGenerator" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors" placeholder="Emergency/main generators">
+                        </div>
+
+                        <div>
+                            <label for="genCapacity" class="block text-sm font-semibold text-slate-700">Generator Capacity (kW) <span class="text-red-500">*</span></label>
+                            <input type="text" id="genCapacity" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors" placeholder="e.g. 500 kW / 1.2 MW">
+                        </div>
+
+                        <div>
+                            <label for="turbineType" class="block text-sm font-semibold text-slate-700">Type of Steam Turbine <span class="text-red-500">*</span></label>
+                            <input type="text" id="turbineType" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors" placeholder="e.g. Backpressure / Condensing">
+                        </div>
+
+                        <div>
+                            <label for="numTurbine" class="block text-sm font-semibold text-slate-700">Number of Turbines <span class="text-red-500">*</span></label>
+                            <input type="number" min="0" id="numTurbine" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors" placeholder="Total turbines on site">
+                        </div>
+
+                        <div class="sm:col-span-2">
+                            <label for="turbineCapacity" class="block text-sm font-semibold text-slate-700">Total Turbine Output Capacity <span class="text-red-500">*</span></label>
+                            <input type="text" id="turbineCapacity" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors" placeholder="e.g. 1500 kWe combined power output">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Part C: Storage Silos & Diesel Tanks -->
+                <div class="space-y-4 pt-4 border-t border-slate-100">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Bulk Liquid Storage Infrastructure</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+                        <div>
+                            <label for="numCpoTank" class="block text-sm font-semibold text-slate-700">No. of CPO Tanks <span class="text-red-500">*</span></label>
+                            <input type="number" min="0" id="numCpoTank" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors" placeholder="Crude Palm Oil silos">
+                        </div>
+
+                        <div>
+                            <label for="cpoCapacity" class="block text-sm font-semibold text-slate-700">CPO Tank Capacity (MT) <span class="text-red-500">*</span></label>
+                            <input type="text" id="cpoCapacity" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors" placeholder="e.g. 2,000 MT each">
+                        </div>
+
+                        <div>
+                            <label for="numDieselTank" class="block text-sm font-semibold text-slate-700">No. of Diesel Tanks <span class="text-red-500">*</span></label>
+                            <input type="number" min="0" id="numDieselTank" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors" placeholder="Generators fuel supply">
+                        </div>
+
+                        <div>
+                            <label for="dieselCapacity" class="block text-sm font-semibold text-slate-700">Diesel Tank Capacity (Ltr) <span class="text-red-500">*</span></label>
+                            <input type="text" id="dieselCapacity" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors" placeholder="e.g. 50,000 Litres">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between pt-6 border-t border-slate-100">
+                    <button type="button" onclick="prevStep(2)" class="px-6 py-3 border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold rounded-xl inline-flex items-center space-x-2 transition-all">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Back</span>
+                    </button>
+                    <button type="button" onclick="nextStep(2)" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-semibold rounded-xl inline-flex items-center space-x-2 transition-all shadow-md shadow-emerald-100">
+                        <span>Proceed to Fire Safety</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- STAGE 3: FIRE SUPPRESSION & EMERGENCY SYSTEMS -->
+            <div id="step-content-3" class="hidden p-6 sm:p-10 space-y-8">
+                <div class="border-b border-slate-100 pb-4">
+                    <h3 class="text-xl font-bold text-slate-900 flex items-center">
+                        <i class="fa-solid fa-fire-extinguisher text-emerald-600 mr-2.5"></i> Section 3: Fire Suppression, Equipment & Pumps
+                    </h3>
+                    <p class="text-sm text-slate-500 mt-1">Audit fire extinguishers inventory, dedicated hydrant pumps, certificates and structural hot work permits.</p>
+                </div>
+
+                <!-- Part A: Handheld Suppression Inventory -->
+                <div class="space-y-4">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Extinguisher Deployments</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <div>
+                            <label for="noAbc" class="block text-sm font-semibold text-slate-700">No. of ABC Dry Powder <span class="text-red-500">*</span></label>
+                            <input type="number" min="0" id="noAbc" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors" placeholder="Dry chemical units">
+                        </div>
+
+                        <div>
+                            <label for="noCo2" class="block text-sm font-semibold text-slate-700">No. of CO2 Gas Units <span class="text-red-500">*</span></label>
+                            <input type="number" min="0" id="noCo2" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors" placeholder="Carbon Dioxide units">
+                        </div>
+
+                        <div>
+                            <label for="expiryDate" class="block text-sm font-semibold text-slate-700">Latest Extinguisher Expiry Date <span class="text-red-500">*</span></label>
+                            <input type="date" id="expiryDate" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Part B: High Volume Firefighting Pump System -->
+                <div class="space-y-4 pt-4 border-t border-slate-100">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Firefighting Pump Installation</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div>
+                            <label for="ffPumps" class="block text-sm font-semibold text-slate-700">Active Firefighting Pumps? <span class="text-red-500">*</span></label>
+                            <select id="ffPumps" required onchange="togglePumpSubFields()" class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors">
+                                <option value="">-- Choose Option --</option>
+                                <option value="Yes">Yes / Installed</option>
+                                <option value="No">No / Not Installed</option>
+                            </select>
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Activated Pump Types & Setups</label>
+                            <div class="grid grid-cols-3 gap-3">
+                                <label class="flex items-center space-x-2 p-3 bg-slate-50 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-100 transition">
+                                    <input type="checkbox" id="pumpDiesel" class="text-emerald-600 focus:ring-emerald-500 h-4 w-4 rounded">
+                                    <span class="text-xs font-medium text-slate-700">Diesel</span>
+                                </label>
+                                <label class="flex items-center space-x-2 p-3 bg-slate-50 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-100 transition">
+                                    <input type="checkbox" id="pumpJockey" class="text-emerald-600 focus:ring-emerald-500 h-4 w-4 rounded">
+                                    <span class="text-xs font-medium text-slate-700">Jockey</span>
+                                </label>
+                                <label class="flex items-center space-x-2 p-3 bg-slate-50 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-100 transition">
+                                    <input type="checkbox" id="pumpDutyElectric" class="text-emerald-600 focus:ring-emerald-500 h-4 w-4 rounded">
+                                    <span class="text-xs font-medium text-slate-700">Duty Elec.</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                        <div>
+                            <label for="checklistAvailable" class="block text-sm font-semibold text-slate-700">Standard Pump Maintenance Checklist Available? <span class="text-red-500">*</span></label>
+                            <select id="checklistAvailable" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors">
+                                <option value="">-- Choose Option --</option>
+                                <option value="Yes">Yes - Audited & Documented</option>
+                                <option value="No">No - No Checklist</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="assemblyStation" class="block text-sm font-semibold text-slate-700">Clear Assembly Station Marked? <span class="text-red-500">*</span></label>
+                            <select id="assemblyStation" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors">
+                                <option value="">-- Choose Option --</option>
+                                <option value="Yes">Yes - Active & Visible</option>
+                                <option value="No">No / Lacking Signage</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Part C: Emergency Command & Protocols -->
+                <div class="space-y-4 pt-4 border-t border-slate-100">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Emergency Personnel & Hot Work Permits</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="fireChief" class="block text-sm font-semibold text-slate-700">Designated Fire Chief <span class="text-red-500">*</span></label>
+                            <input type="text" id="fireChief" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors" placeholder="Assigned commander">
+                        </div>
+
+                        <div>
+                            <label for="asstFireChief" class="block text-sm font-semibold text-slate-700">Assistant Fire Chief <span class="text-red-500">*</span></label>
+                            <input type="text" id="asstFireChief" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors" placeholder="Backup commander">
+                        </div>
+
+                        <div>
+                            <label for="latestFireTraining" class="block text-sm font-semibold text-slate-700">Latest Firefighting Training Date <span class="text-red-500">*</span></label>
+                            <input type="date" id="latestFireTraining" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors">
+                        </div>
+
+                        <div>
+                            <label for="hotWorkPermit" class="block text-sm font-semibold text-slate-700">Hot Work Permit System in Place? <span class="text-red-500">*</span></label>
+                            <select id="hotWorkPermit" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors">
+                                <option value="">-- Choose Option --</option>
+                                <option value="Yes">Yes - Mandatory System</option>
+                                <option value="No">No - No Strict Control</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between pt-6 border-t border-slate-100">
+                    <button type="button" onclick="prevStep(3)" class="px-6 py-3 border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold rounded-xl inline-flex items-center space-x-2 transition-all">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Back</span>
+                    </button>
+                    <button type="button" onclick="nextStep(3)" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-semibold rounded-xl inline-flex items-center space-x-2 transition-all shadow-md shadow-emerald-100">
+                        <span>Proceed to OSH & Security</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- STAGE 4: OSH GOVERNANCE & SITE SECURITY -->
+            <div id="step-content-4" class="hidden p-6 sm:p-10 space-y-8">
+                <div class="border-b border-slate-100 pb-4">
+                    <h3 class="text-xl font-bold text-slate-900 flex items-center">
+                        <i class="fa-solid fa-shield-halved text-emerald-600 mr-2.5"></i> Section 4: OSH Governance, First Aid & Site Security
+                    </h3>
+                    <p class="text-sm text-slate-500 mt-1">Details OSH committee assignments, Standard Operating Procedures (SOPs), emergency first aid capacity, and site watchkeeping infrastructure.</p>
+                </div>
+
+                <!-- Part A: OSH Committee -->
+                <div class="space-y-4">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">OSH Administrative Committee</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div>
+                            <label for="oshChairman" class="block text-sm font-semibold text-slate-700">OSH Chairman <span class="text-red-500">*</span></label>
+                            <input type="text" id="oshChairman" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors" placeholder="Mill head / Director">
+                        </div>
+
+                        <div>
+                            <label for="oshCoordinator" class="block text-sm font-semibold text-slate-700">OSH Coordinator <span class="text-red-500">*</span></label>
+                            <input type="text" id="oshCoordinator" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors" placeholder="Safety consultant / supervisor">
+                        </div>
+
+                        <div>
+                            <label for="oshSecretary" class="block text-sm font-semibold text-slate-700">OSH Secretary <span class="text-red-500">*</span></label>
+                            <input type="text" id="oshSecretary" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors" placeholder="Documentation specialist">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pt-2">
+                        <div>
+                            <label for="sopInPlace" class="block text-sm font-semibold text-slate-700">SOP in Place for All Tasks? <span class="text-red-500">*</span></label>
+                            <select id="sopInPlace" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors">
+                                <option value="">-- Choose Option --</option>
+                                <option value="Yes">Yes - Thoroughly Documented</option>
+                                <option value="No">No - Gaps Exist</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="dateOshMeeting" class="block text-sm font-semibold text-slate-700">Date of Latest OSH Meeting <span class="text-red-500">*</span></label>
+                            <input type="date" id="dateOshMeeting" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors">
+                        </div>
+
+                        <div>
+                            <label for="dateSafetyTraining" class="block text-sm font-semibold text-slate-700">Date of Last Safety Training <span class="text-red-500">*</span></label>
+                            <input type="date" id="dateSafetyTraining" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Part B: First Aid Contingency -->
+                <div class="space-y-4 pt-4 border-t border-slate-100">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">First Aid & Trauma Response Team</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div>
+                            <label for="firstAidTeam" class="block text-sm font-semibold text-slate-700">Dedicated First Aid Team? <span class="text-red-500">*</span></label>
+                            <select id="firstAidTeam" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors">
+                                <option value="">-- Choose Option --</option>
+                                <option value="Yes">Yes - Formed & Active</option>
+                                <option value="No">No - Informal Setup</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="numFirstAiders" class="block text-sm font-semibold text-slate-700">Number of Competent First Aiders <span class="text-red-500">*</span></label>
+                            <input type="number" min="0" id="numFirstAiders" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors" placeholder="Certified staff count">
+                        </div>
+
+                        <div>
+                            <label for="dateValidityFirstAid" class="block text-sm font-semibold text-slate-700">Date Validity of Competence <span class="text-red-500">*</span></label>
+                            <input type="date" id="dateValidityFirstAid" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Part C: Watchkeeping & Site Security -->
+                <div class="space-y-4 pt-4 border-t border-slate-100">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Mill Security & Perimeter Surveillance</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div>
+                            <label for="numSecurityGuards" class="block text-sm font-semibold text-slate-700">No. of Security Guards <span class="text-red-500">*</span></label>
+                            <input type="number" min="0" id="numSecurityGuards" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors" placeholder="Dedicated guards">
+                        </div>
+
+                        <div>
+                            <label for="numWatchman" class="block text-sm font-semibold text-slate-700">No. of Watchmen (if any) <span class="text-red-500">*</span></label>
+                            <input type="number" min="0" id="numWatchman" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors" placeholder="Additional watchmen">
+                        </div>
+
+                        <div>
+                            <label for="numSecurityShifts" class="block text-sm font-semibold text-slate-700">No. of Security Shifts <span class="text-red-500">*</span></label>
+                            <input type="number" min="0" id="numSecurityShifts" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors" placeholder="Shifts schedule">
+                        </div>
+
+                        <div>
+                            <label for="numWatchmanClocking" class="block text-sm font-semibold text-slate-700">No. of Watchman Patrol Keys <span class="text-red-500">*</span></label>
+                            <input type="number" min="0" id="numWatchmanClocking" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors" placeholder="Clocking/patrol points">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+                        <div>
+                            <label for="anyCctv" class="block text-sm font-semibold text-slate-700">Active CCTV System on Premises? <span class="text-red-500">*</span></label>
+                            <select id="anyCctv" required onchange="toggleCctvFields()" class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors">
+                                <option value="">-- Choose Option --</option>
+                                <option value="Yes">Yes - Active System</option>
+                                <option value="No">No - No CCTV Installed</option>
+                            </select>
+                        </div>
+
+                        <div id="cctvPointsContainer">
+                            <label for="numCctvPoints" class="block text-sm font-semibold text-slate-700">Total Number of CCTV Points <span class="text-red-500">*</span></label>
+                            <input type="number" min="0" id="numCctvPoints" required class="mt-1.5 block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-slate-900 transition-colors" placeholder="Total camera nodes deployed">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between pt-6 border-t border-slate-100">
+                    <button type="button" onclick="prevStep(4)" class="px-6 py-3 border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold rounded-xl inline-flex items-center space-x-2 transition-all">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Back</span>
+                    </button>
+                    <button type="button" onclick="nextStep(4)" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-semibold rounded-xl inline-flex items-center space-x-2 transition-all shadow-md shadow-emerald-100">
+                        <span>Compile Safety Report</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- STAGE 5: REPORT PREVIEW & DIRECT DISPATCH -->
+            <div id="step-content-5" class="hidden p-6 sm:p-10 space-y-8">
+                <div class="border-b border-slate-100 pb-4">
+                    <h3 class="text-xl font-bold text-slate-900 flex items-center">
+                        <i class="fa-solid fa-shield-check text-emerald-600 mr-2.5"></i> Section 5: Verification & Direct WhatsApp Dispatch
+                    </h3>
+                    <p class="text-sm text-slate-500 mt-1">Review the generated structural Plain-Text Audit Report before dispatching it securely to KTS corporate safety administrators.</p>
+                </div>
+
+                <!-- Plain Text Formatted Audit Output for easy review/copy -->
+                <div class="bg-slate-900 text-slate-100 rounded-xl p-5 sm:p-6 border-2 border-slate-800 shadow-inner">
+                    <div class="flex justify-between items-center border-b border-slate-800 pb-3 mb-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                            <span class="text-xs font-bold uppercase text-slate-400 tracking-wider">KTS Mill Safety Survey Output</span>
+                        </div>
+                        <button type="button" onclick="copyToClipboard()" class="text-xs font-semibold text-slate-400 hover:text-white transition flex items-center space-x-1 bg-slate-800 px-2.5 py-1 rounded border border-slate-700">
+                            <i class="fa-solid fa-copy"></i> <span id="copyBtnText">Copy Output Text</span>
+                        </button>
+                    </div>
+                    <pre id="textPreview" class="whitespace-pre-wrap font-mono text-xs sm:text-sm text-slate-300 leading-relaxed max-h-96 overflow-y-auto"></pre>
+                </div>
+
+                <!-- Dynamic Warning Notifications -->
+                <div id="statusNotification" class="hidden rounded-xl p-4 flex items-start space-x-3">
+                    <i id="statusIcon" class="fa-solid mt-0.5 text-lg"></i>
+                    <div>
+                        <h5 id="statusTitle" class="font-bold"></h5>
+                        <p id="statusMsg" class="text-sm mt-0.5"></p>
+                    </div>
+                </div>
+
+                <!-- Submit Module -->
+                <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 text-xl flex-shrink-0">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-base">Direct WhatsApp Submission</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Securely formats your response and opens WhatsApp to KTS Risk Management on duty line: <span class="font-semibold text-slate-800">+60128887738</span>.</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="dispatchToWhatsApp()" class="w-full md:w-auto px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold rounded-xl flex items-center justify-center space-x-2 transition shadow-md shadow-emerald-200">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Send to WhatsApp</span>
+                    </button>
+                </div>
+
+                <div class="flex justify-between pt-6 border-t border-slate-100">
+                    <button type="button" onclick="prevStep(5)" class="px-6 py-3 border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold rounded-xl inline-flex items-center space-x-2 transition-all">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Back</span>
+                    </button>
+                    <button type="button" onclick="resetForm()" class="px-4 py-2 text-xs font-semibold text-red-600 hover:underline">
+                        <i class="fa-solid fa-arrows-rotate mr-1"></i> Reset Survey Form
+                    </button>
+                </div>
+            </div>
+
+        </form>
+
+        <!-- Compliance Protocols -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+                <div class="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 mb-4 text-xl">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                </div>
+                <h4 class="font-bold text-slate-900 mb-1">OSHA 1994 & DOSH</h4>
+                <p class="text-xs text-slate-500 leading-relaxed">Conforms directly with Malaysian Department of Occupational Safety & Health requirements for steam installations & factories.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+                <div class="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 mb-4 text-xl">
+                    <i class="fa-solid fa-key"></i>
+                </div>
+                <h4 class="font-bold text-slate-900 mb-1">PDPA Privacy Protocol</h4>
+                <p class="text-xs text-slate-500 leading-relaxed">Your milling records and utility configurations are encrypted and securely submitted under compliance provisions.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 flex flex-col items-center text-center">
+                <div class="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 mb-4 text-xl">
+                    <i class="fa-solid fa-helmet-safety"></i>
+                </div>
+                <h4 class="font-bold text-slate-900 mb-1">HSE Audit Support</h4>
+                <p class="text-xs text-slate-500 leading-relaxed">Need technical or audit assistance regarding boilers or firefighting? Contact our central safety unit.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Professional Corporate Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-20 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+            <div class="flex items-center space-x-2">
+                <div class="w-6 h-6 bg-slate-200 rounded-md flex items-center justify-center text-slate-600">
+                    <i class="fa-solid fa-helmet-safety text-xs"></i>
+                </div>
+                <span class="font-semibold text-slate-700">KTS Risk Management Sdn Bhd</span>
+            </div>
+            <p>&copy; 2026 KTS Group of Companies. All corporate safety and proprietary assets reserved.</p>
+            <div class="flex space-x-4">
+                <a href="#" class="hover:text-slate-800 transition">HSE Directives</a>
+                <span>&bull;</span>
+                <a href="#" class="hover:text-slate-800 transition">Risk Assessments</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Form Orchestration Logic -->
+    <script>
+        let currentStep = 1;
+        const totalSteps = 5;
+        const submitToPhone = "60128887738"; // KTS target hotline phone
+
+        // Dynamic element visibilities
+        function togglePumpSubFields() {
+            const ffPumpSelected = document.getElementById('ffPumps').value;
+            const dieselCheck = document.getElementById('pumpDiesel');
+            const jockeyCheck = document.getElementById('pumpJockey');
+            const dutyElecCheck = document.getElementById('pumpDutyElectric');
+
+            if (ffPumpSelected === 'No') {
+                dieselCheck.checked = false;
+                jockeyCheck.checked = false;
+                dutyElecCheck.checked = false;
+                dieselCheck.disabled = true;
+                jockeyCheck.disabled = true;
+                dutyElecCheck.disabled = true;
+            } else {
+                dieselCheck.disabled = false;
+                jockeyCheck.disabled = false;
+                dutyElecCheck.disabled = false;
+            }
+        }
+
+        function toggleCctvFields() {
+            const cctvSelect = document.getElementById('anyCctv').value;
+            const pointsContainer = document.getElementById('cctvPointsContainer');
+            const pointsInput = document.getElementById('numCctvPoints');
+
+            if (cctvSelect === 'Yes') {
+                pointsContainer.style.opacity = '1';
+                pointsInput.disabled = false;
+                pointsInput.required = true;
+            } else {
+                pointsContainer.style.opacity = '0.5';
+                pointsInput.disabled = true;
+                pointsInput.value = '0';
+                pointsInput.required = false;
+            }
+        }
+
+        // Stepper Navigation Logic
+        function goToStep(step) {
+            if (step < 1 || step > totalSteps) return;
+            
+            // Validate before going forward
+            if (step > currentStep) {
+                if (!validateCurrentStepRequirements()) {
+                    showUINotification("Validation Alert", "Please fill out all mandatory inputs before proceeding to the next segment.", "warning");
+                    return;
+                }
+            }
+
+            // Perform transition
+            document.getElementById(`step-content-${currentStep}`).classList.add('hidden');
+            document.getElementById(`step-content-${step}`).classList.remove('hidden');
+
+            // Set state indices
+            for (let i = 1; i <= totalSteps; i++) {
+                const btn = document.getElementById(`step-btn-${i}`);
+                const num = document.getElementById(`step-num-${i}`);
+                
+                if (i <= step) {
+                    btn.removeAttribute('disabled');
+                }
+
+                if (i < step) {
+                    num.className = "w-10 h-10 flex items-center justify-center rounded-full bg-emerald-600 text-white font-bold ring-4 ring-white shadow transition-all duration-300";
+                    num.innerHTML = `<i class="fa-solid fa-check"></i>`;
+                } else if (i === step) {
+                    num.className = "w-10 h-10 flex items-center justify-center rounded-full bg-emerald-600 text-white font-bold ring-4 ring-emerald-100 shadow-md scale-110 transition-all duration-300";
+                    num.innerHTML = `${i}`;
+                } else {
+                    num.className = "w-10 h-10 flex items-center justify-center rounded-full bg-slate-200 text-slate-600 font-bold ring-4 ring-white transition-all duration-300";
+                    num.innerHTML = `${i}`;
+                }
+            }
+
+            currentStep = step;
+            window.scrollTo({ top: document.getElementById('millSafetyForm').offsetTop - 120, behavior: 'smooth' });
+
+            // On step 5, trigger the Plain-text automatic compile
+            if (currentStep === 5) {
+                compileFinalReport();
+            }
+        }
+
+        function nextStep(currentStepIndex) {
+            goToStep(currentStepIndex + 1);
+        }
+
+        function prevStep(currentStepIndex) {
+            goToStep(currentStepIndex - 1);
+        }
+
+        // Validation Handler
+        function validateCurrentStepRequirements() {
+            if (currentStep === 1) {
+                return (
+                    document.getElementById('propertyName').checkValidity() &&
+                    document.getElementById('dateEstablishment').checkValidity() &&
+                    document.getElementById('propertyAddress').checkValidity() &&
+                    document.getElementById('contactPerson').checkValidity() &&
+                    document.getElementById('designation').checkValidity() &&
+                    document.getElementById('currentManager').checkValidity() &&
+                    document.getElementById('dateSurvey').checkValidity() &&
+                    document.getElementById('numStaff').checkValidity() &&
+                    document.getElementById('numWorkers').checkValidity() &&
+                    document.getElementById('numShift').checkValidity() &&
+                    document.getElementById('operatingTime').checkValidity() &&
+                    document.getElementById('contactWhatsapp').checkValidity()
+                );
+            }
+            if (currentStep === 2) {
+                return (
+                    document.getElementById('boilerType').checkValidity() &&
+                    document.getElementById('numBoiler').checkValidity() &&
+                    document.getElementById('numGenerator').checkValidity() &&
+                    document.getElementById('genCapacity').checkValidity() &&
+                    document.getElementById('turbineType').checkValidity() &&
+                    document.getElementById('numTurbine').checkValidity() &&
+                    document.getElementById('turbineCapacity').checkValidity() &&
+                    document.getElementById('numCpoTank').checkValidity() &&
+                    document.getElementById('cpoCapacity').checkValidity() &&
+                    document.getElementById('numDieselTank').checkValidity() &&
+                    document.getElementById('dieselCapacity').checkValidity()
+                );
+            }
+            if (currentStep === 3) {
+                return (
+                    document.getElementById('noAbc').checkValidity() &&
+                    document.getElementById('noCo2').checkValidity() &&
+                    document.getElementById('expiryDate').checkValidity() &&
+                    document.getElementById('ffPumps').checkValidity() &&
+                    document.getElementById('checklistAvailable').checkValidity() &&
+                    document.getElementById('assemblyStation').checkValidity() &&
+                    document.getElementById('fireChief').checkValidity() &&
+                    document.getElementById('asstFireChief').checkValidity() &&
+                    document.getElementById('latestFireTraining').checkValidity() &&
+                    document.getElementById('hotWorkPermit').checkValidity()
+                );
+            }
+            if (currentStep === 4) {
+                return (
+                    document.getElementById('oshChairman').checkValidity() &&
+                    document.getElementById('oshCoordinator').checkValidity() &&
+                    document.getElementById('oshSecretary').checkValidity() &&
+                    document.getElementById('sopInPlace').checkValidity() &&
+                    document.getElementById('dateOshMeeting').checkValidity() &&
+                    document.getElementById('dateSafetyTraining').checkValidity() &&
+                    document.getElementById('firstAidTeam').checkValidity() &&
+                    document.getElementById('numFirstAiders').checkValidity() &&
+                    document.getElementById('dateValidityFirstAid').checkValidity() &&
+                    document.getElementById('numSecurityGuards').checkValidity() &&
+                    document.getElementById('numWatchman').checkValidity() &&
+                    document.getElementById('numSecurityShifts').checkValidity() &&
+                    document.getElementById('numWatchmanClocking').checkValidity() &&
+                    document.getElementById('anyCctv').checkValidity() &&
+                    (!document.getElementById('numCctvPoints').required || document.getElementById('numCctvPoints').checkValidity())
+                );
+            }
+            return true;
+        }
+
+        // Compile Plain Text Executive Report
+        function compileFinalReport() {
+            const dateStr = new Date().toLocaleDateString('en-MY', {
+                weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit'
+            });
+
+            // Section 1 Values
+            const propName = document.getElementById('propertyName').value.trim();
+            const dateEstab = document.getElementById('dateEstablishment').value;
+            const propAddr = document.getElementById('propertyAddress').value.trim();
+            const contactP = document.getElementById('contactPerson').value.trim();
+            const desig = document.getElementById('designation').value.trim();
+            const currMgr = document.getElementById('currentManager').value.trim();
+            const dSurvey = document.getElementById('dateSurvey').value;
+            const nStaff = document.getElementById('numStaff').value;
+            const nWorkers = document.getElementById('numWorkers').value;
+            const nShift = document.getElementById('numShift').value;
+            const opTime = document.getElementById('operatingTime').value.trim();
+            const contactWA = document.getElementById('contactWhatsapp').value.trim();
+
+            // Section 2 Values
+            const bType = document.getElementById('boilerType').value.trim();
+            const nBoiler = document.getElementById('numBoiler').value;
+            const nGen = document.getElementById('numGenerator').value;
+            const genCap = document.getElementById('genCapacity').value.trim();
+            const tType = document.getElementById('turbineType').value.trim();
+            const nTurbine = document.getElementById('numTurbine').value;
+            const tCap = document.getElementById('turbineCapacity').value.trim();
+            const nCpo = document.getElementById('numCpoTank').value;
+            const cpoCap = document.getElementById('cpoCapacity').value.trim();
+            const nDiesel = document.getElementById('numDieselTank').value;
+            const dieselCap = document.getElementById('dieselCapacity').value.trim();
+
+            // Section 3 Values
+            const nAbc = document.getElementById('noAbc').value;
+            const nCo2 = document.getElementById('noCo2').value;
+            const expDate = document.getElementById('expiryDate').value;
+            const activeFfP = document.getElementById('ffPumps').value;
+            
+            // Build pump type indicators
+            const pumpD = document.getElementById('pumpDiesel').checked ? "YES" : "NO";
+            const pumpJ = document.getElementById('pumpJockey').checked ? "YES" : "NO";
+            const pumpE = document.getElementById('pumpDutyElectric').checked ? "YES" : "NO";
+            
+            const checkAvail = document.getElementById('checklistAvailable').value;
+            const fireCh = document.getElementById('fireChief').value.trim();
+            const asstFireCh = document.getElementById('asstFireChief').value.trim();
+            const latestFireT = document.getElementById('latestFireTraining').value;
+            const assemblySt = document.getElementById('assemblyStation').value;
+            const hotWorkP = document.getElementById('hotWorkPermit').value;
+
+            // Section 4 Values
+            const oshCh = document.getElementById('oshChairman').value.trim();
+            const oshCo = document.getElementById('oshCoordinator').value.trim();
+            const oshSec = document.getElementById('oshSecretary').value.trim();
+            const sopStatus = document.getElementById('sopInPlace').value;
+            const dOshMeet = document.getElementById('dateOshMeeting').value;
+            const dOshTrain = document.getElementById('dateSafetyTraining').value;
+            const fAidTeam = document.getElementById('firstAidTeam').value;
+            const nFirstAiders = document.getElementById('numFirstAiders').value;
+            const fAidValidity = document.getElementById('dateValidityFirstAid').value;
+
+            const nSecGuards = document.getElementById('numSecurityGuards').value;
+            const nWatchman = document.getElementById('numWatchman').value;
+            const nSecShifts = document.getElementById('numSecurityShifts').value;
+            const nWatchClock = document.getElementById('numWatchmanClocking').value;
+            const actCctv = document.getElementById('anyCctv').value;
+            const nCctvPts = document.getElementById('numCctvPoints').value || 'N/A';
+
+            // Assemble Formatted Structure
+            let r = `*KTS PALM OIL MILL SAFETY SURVEY REPORT*\n`;
+            r += `==================================================\n`;
+            r += `Date of Submission: ${dateStr}\n\n`;
+
+            r += `[SECTION 1: MILL PROFILE & OPERATIONS]\n`;
+            r += `• Property Name     : ${propName}\n`;
+            r += `• Est. Date         : ${dateEstab}\n`;
+            r += `• Address           : ${propAddr}\n`;
+            r += `• Contact Person    : ${contactP} (${desig})\n`;
+            r += `• Current Manager   : ${currMgr}\n`;
+            r += `• Survey Date       : ${dSurvey}\n`;
+            r += `• Workforce Metrics : Staff: ${nStaff} | Workers: ${nWorkers}\n`;
+            r += `• Operation Schedule: Shifts: ${nShift} | Hours: ${opTime}\n`;
+            r += `• Reporter Contact  : ${contactWA}\n`;
+            r += `==================================================\n\n`;
+
+            r += `[SECTION 2: MACHINERY, POWER & STORAGE]\n`;
+            r += `• Boiler Engine type: ${bType}\n`;
+            r += `• Number of Boilers : ${nBoiler}\n`;
+            r += `• Power Generators  : ${nGen} Units (${genCap})\n`;
+            r += `• Steam Turbine type: ${tType}\n`;
+            r += `• Number of Turbines: ${nTurbine} Units (${tCap})\n`;
+            r += `• Bulk CPO Storage  : ${nCpo} Tanks (${cpoCap})\n`;
+            r += `• Diesel Reserves   : ${nDiesel} Tanks (${dieselCap})\n`;
+            r += `==================================================\n\n`;
+
+            r += `[SECTION 3: FIRE SUPPRESSION & EQUIPMENT]\n`;
+            r += `• ABC Dry Powder Qty: ${nAbc}\n`;
+            r += `• CO2 Gas Units Qty : ${nCo2}\n`;
+            r += `• Extinguisher Exp. : ${expDate}\n`;
+            r += `• Firefighting Pumps: Active: ${activeFfP}\n`;
+            r += `  - Diesel Pump     : ${pumpD}\n`;
+            r += `  - Jockey Pump     : ${pumpJ}\n`;
+            r += `  - Duty Elec Pump  : ${pumpE}\n`;
+            r += `• Pump Checklist    : ${checkAvail}\n`;
+            r += `• Fire Cmd Personnel: Chief: ${fireCh} | Asst: ${asstFireCh}\n`;
+            r += `• Latest Fire Drill : ${latestFireT}\n`;
+            r += `• Assembly Station  : ${assemblySt}\n`;
+            r += `• Hot Work Permit   : ${hotWorkP}\n`;
+            r += `==================================================\n\n`;
+
+            r += `[SECTION 4: OSH GOVERNANCE & SECURITY]\n`;
+            r += `• OSH Chairman      : ${oshCh}\n`;
+            r += `• OSH Coordinator   : ${oshCo}\n`;
+            r += `• OSH Secretary     : ${oshSec}\n`;
+            r += `• Operations SOPs   : ${sopStatus}\n`;
+            r += `• Latest OSH Meet   : ${dOshMeet}\n`;
+            r += `• Last HSE Training : ${dOshTrain}\n`;
+            r += `• First Aid Squad   : Active: ${fAidTeam} | Certified: ${nFirstAiders}\n`;
+            r += `• Cert. Validity    : ${fAidValidity}\n`;
+            r += `• Security Guards   : Guard force: ${nSecGuards} | Watchmen: ${nWatchman}\n`;
+            r += `• Guard Shifts      : ${nSecShifts} Shifts | Clock Stations: ${nWatchClock}\n`;
+            r += `• Premise CCTV      : Active: ${actCctv} | Camera Points: ${nCctvPts}\n`;
+            r += `==================================================\n\n`;
+            r += `*Securely compiled and dispatched via KTS Risk Assessment Portal.*`;
+
+            document.getElementById('textPreview').innerText = r;
+        }
+
+        // Clipboard copying helper
+        function copyToClipboard() {
+            const previewText = document.getElementById('textPreview').innerText;
+            const tempTextarea = document.createElement("textarea");
+            tempTextarea.value = previewText;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            tempTextarea.setSelectionRange(0, 99999); // Mobile compatibility
+
+            try {
+                document.execCommand("copy");
+                const copyBtnText = document.getElementById('copyBtnText');
+                copyBtnText.innerHTML = `<span class="text-emerald-400 font-bold"><i class="fa-solid fa-circle-check"></i> Copied!</span>`;
+                setTimeout(() => {
+                    copyBtnText.innerHTML = `Copy Output Text`;
+                }, 2500);
+            } catch (err) {
+                showUINotification("System Warning", "Automatic copying failed. Please manually select the summary code block and copy.", "error");
+            }
+            document.body.removeChild(tempTextarea);
+        }
+
+        // WhatsApp Direct Schemes
+        function dispatchToWhatsApp() {
+            const rawText = document.getElementById('textPreview').innerText;
+            const encodedText = encodeURIComponent(rawText);
+            const waUrl = `https://wa.me/${submitToPhone}?text=${encodedText}`;
+            
+            showUINotification(
+                "Survey Report Compiled", 
+                "You are being redirected to WhatsApp to submit the raw telemetry. Please ensure to hit 'Send' on your recipient screen.", 
+                "success"
+            );
+
+            // Redirect cleanly
+            setTimeout(() => {
+                window.open(waUrl, '_blank');
+            }, 1000);
+        }
+
+        // Reset full state
+        function resetForm() {
+            document.getElementById('millSafetyForm').reset();
+            togglePumpSubFields();
+            toggleCctvFields();
+
+            // Reset navigation access index
+            for (let i = 2; i <= totalSteps; i++) {
+                document.getElementById(`step-btn-${i}`).setAttribute('disabled', 'true');
+            }
+
+            goToStep(1);
+            showUINotification("Form Resetted", "The Palm Oil mill safety audit matrix has been successfully cleared.", "success");
+        }
+
+        // UI notifications helper
+        function showUINotification(title, message, type = "success") {
+            const container = document.getElementById('statusNotification');
+            const icon = document.getElementById('statusIcon');
+            const titleElem = document.getElementById('statusTitle');
+            const msgElem = document.getElementById('statusMsg');
+
+            container.classList.remove('hidden', 'bg-red-50', 'border-red-200', 'text-red-800', 'bg-yellow-50', 'border-yellow-200', 'text-yellow-800', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+
+            if (type === "error") {
+                container.classList.add('bg-red-50', 'border', 'border-red-200', 'text-red-800');
+                icon.className = "fa-solid fa-circle-exclamation text-red-500 mt-0.5 text-lg";
+            } else if (type === "warning") {
+                container.classList.add('bg-yellow-50', 'border', 'border-yellow-200', 'text-yellow-800');
+                icon.className = "fa-solid fa-triangle-exclamation text-yellow-500 mt-0.5 text-lg";
+            } else {
+                container.classList.add('bg-emerald-50', 'border', 'border-emerald-200', 'text-emerald-800');
+                icon.className = "fa-solid fa-circle-check text-emerald-500 mt-0.5 text-lg";
+            }
+
+            titleElem.innerText = title;
+            msgElem.innerText = message;
+            container.classList.remove('hidden');
+        }
+
+        // Set baseline visual on page load
+        window.onload = function() {
+            togglePumpSubFields();
+            toggleCctvFields();
+        }
+    </script>
+</body>
+</html>
